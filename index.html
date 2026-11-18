@@ -8,23 +8,8 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
         body { background-color: #ece4d5; min-height: 100vh; color: #2b1e16; display: flex; flex-direction: column; scroll-behavior: smooth; }
         
-        /* --- ĐĂNG NHẬP --- */
-        .auth-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; display: flex; justify-content: center; align-items: center; background: #d8ccb8; z-index: 9999; padding: 15px; }
-        .login-card { background: #fffdf9; border: 2px solid #8c531b; padding: 35px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); width: 100%; max-width: 440px; text-align: center; color: #333; }
-        .auth-tabs { display: flex; margin-bottom: 25px; border-bottom: 2px solid #dcd0c0; }
-        .tab-btn { flex: 1; background: none; border: none; color: #666; font-size: 16px; font-weight: bold; padding: 10px 0; cursor: pointer; transition: 0.3s; }
-        .tab-btn.active { color: #8c531b; border-bottom: 3px solid #8c531b; }
-        .login-card h2 { margin-bottom: 5px; font-size: 22px; color: #4a2c11; font-weight: bold; }
-        .login-card p.subtitle { font-size: 13px; color: #666; margin-bottom: 20px; }
-        .input-group { margin-bottom: 18px; text-align: left; }
-        .input-group label { display: block; margin-bottom: 6px; font-size: 14px; color: #4a2c11; font-weight: 600; }
-        .input-group input { width: 100%; padding: 12px 15px; border-radius: 6px; border: 1px solid #c8b9a6; background: #fff; color: #000; font-size: 15px; outline: none; }
-        .btn-submit { width: 100%; padding: 12px; background: #4a2c11; border: none; border-radius: 6px; color: #fff; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px; }
-        .btn-submit:hover { background: #623b17; }
-        .error-msg { color: #d9534f; font-size: 14px; margin-top: 15px; display: none; font-weight: bold; background: #fdf2f2; padding: 8px; border: 1px solid #f5c6cb; border-radius: 6px; }
-
-        /* --- GIAO DIỆN CHÍNH --- */
-        .main-dashboard { display: none; width: 100%; flex: 1; flex-direction: column; background-color: #ece4d5; }
+        /* --- GIAO DIỆN CHÍNH (LUÔN HIỂN THỊ) --- */
+        .main-dashboard { display: flex; width: 100%; flex: 1; flex-direction: column; background-color: #ece4d5; }
         .top-header { background: #4a2c11; color: #f4efe6; padding: 18px 50px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #8c531b; }
         .brand-title { font-size: 26px; font-weight: bold; color: #f3d4a0; letter-spacing: 1px; cursor: pointer; user-select: none; transition: 0.2s; }
         .brand-title:active { transform: scale(0.96); }
@@ -102,6 +87,8 @@
         .contact-form .input-group { margin-bottom: 15px; }
         .contact-form select, .contact-form textarea { width: 100%; padding: 12px 15px; border-radius: 6px; border: 1px solid #c8b9a6; font-size: 15px; outline: none; font-family: inherit; }
         .contact-form textarea { resize: vertical; min-height: 100px; }
+        .btn-submit { background: #7a481c; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+        .btn-submit:hover { background: #4a2c11; }
         
         /* POPUP */
         .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 2000; justify-content: center; align-items: center; padding: 10px; }
@@ -131,7 +118,7 @@
             .search-box input { width: 100%; }
             .navbar { padding: 0; justify-content: center; }
             .nav-link { padding: 12px 15px; font-size: 13px; }
-            .nav-item[style="margin-left: auto;"] { margin-left: 0 !important; }
+            .nav-item[style*="margin-left"] { margin-left: 0 !important; }
             .breadcrumb { padding: 10px 20px; text-align: center; }
             .timeline-horizontal { justify-content: flex-start; padding: 15px 20px; gap: 15px; }
             .timeline-horizontal::before { display: none; }
@@ -156,34 +143,7 @@
 </head>
 <body>
 
-    <!-- 1. MÀN HÌNH ĐĂNG NHẬP / ĐĂNG KÝ -->
-    <div class="auth-container" id="authScreen">
-        <div class="login-card">
-            <div class="auth-tabs">
-                <button class="tab-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">Đăng Nhập</button>
-                <button class="tab-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')">Đăng Ký</button>
-            </div>
-            <form id="loginForm" onsubmit="handleLogin(event)">
-                <h2>SÓC TRĂNG KỂ SỬ</h2>
-                <p class="subtitle">Khám phá di sản và truyền thống</p>
-                <div class="input-group"><label for="username">Tên đăng nhập</label><input type="text" id="username" placeholder="Nhập tên đăng nhập..." required></div>
-                <div class="input-group"><label for="password">Mật khẩu</label><input type="password" id="password" placeholder="Nhập mật khẩu..." required></div>
-                <button type="submit" class="btn-submit">ĐĂNG NHẬP</button>
-                <div class="error-msg" id="errorMsg">Tài khoản chưa đăng ký hoặc sai mật khẩu!</div>
-            </form>
-            <form id="registerForm" onsubmit="handleRegister(event)" style="display: none;">
-                <h2>ĐĂNG KÝ TÀI KHOẢN</h2>
-                <p class="subtitle">Tạo tài khoản mới để trải nghiệm</p>
-                <div class="input-group"><label for="reg-email">Email</label><input type="email" id="reg-email" placeholder="Nhập email..." required></div>
-                <div class="input-group"><label for="reg-username">Tên đăng nhập mới</label><input type="text" id="reg-username" placeholder="Tạo tên đăng nhập..." required></div>
-                <div class="input-group"><label for="reg-password">Mật khẩu mới</label><input type="password" id="reg-password" placeholder="Tạo mật khẩu..." required></div>
-                <button type="submit" class="btn-submit">ĐĂNG KÝ NGAY</button>
-                <div class="error-msg" id="regErrorMsg"></div>
-            </form>
-        </div>
-    </div>
-
-    <!-- 2. GIAO DIỆN CHÍNH -->
+    <!-- GIAO DIỆN CHÍNH -->
     <div class="main-dashboard" id="mainDashboard">
         <div class="top-header">
             <div>
@@ -203,7 +163,6 @@
             <div class="nav-item" id="navCulture"><a class="nav-link" onclick="showCulturePage()">VĂN HÓA</a></div>
             <div class="nav-item" id="navAuthors"><a class="nav-link" onclick="showAuthorsPage()">ĐỘI NGŨ TÁC GIẢ</a></div>
             <div class="nav-item" id="navContact"><a class="nav-link" onclick="showContactPage()">LIÊN HỆ</a></div>
-            <div class="nav-item" style="margin-left: auto;"><a class="nav-link" onclick="handleLogout()" style="color: #ff9999;">ĐĂNG XUẤT</a></div>
         </nav>
         
         <div class="breadcrumb" id="breadcrumbText">Bạn đang ở: <strong>Trang chủ</strong></div>
@@ -295,7 +254,7 @@
             { id: 'cul4', name: "Giao thoa văn hóa 3 dân tộc", type: 'culture', content: `<div class="article-image-box"><img src="https://tse2.mm.bing.net/th/id/OIP.byrnx1T2osG9Fkh0Pc-eAwHaFj?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Giao thoa văn hóa"><div class="image-caption">Sự hòa quyện và giao lưu văn hóa gắn kết cộng đồng ba dân tộc Kinh - Khmer - Hoa (Ảnh tư liệu).</div></div><p><strong>Tín ngưỡng và lễ hội chung:</strong> Tín ngưỡng thờ Thiên Hậu của người Hoa góp phần liên kết ba cộng đồng; người Kinh và Khmer cũng đón nhận tự nhiên các yếu tố văn hóa trong cách phối thờ. Lễ hội Phước Biển không chỉ là của riêng người Khmer mà có sự tham gia của cả người Kinh và người Hoa, tạo nên "sự thống nhất trong đa dạng" của văn hóa Sóc Trăng.</p><p><strong>Kiến trúc:</strong> Chùa Kh'Leang mang kiến trúc kết hợp văn hóa Kinh (bức cửa võng) và Hoa (hình cá chép, rồng, chữ Hán). Nhà cổ họ Lai (Vĩnh Châu) của người Hoa thể hiện sự giao thoa với quy tắc bố cục phong thủy truyền thống của người Việt Nam Bộ.</p><p><strong>Giá trị giáo dục:</strong> Sóc Trăng minh chứng cho sức mạnh đoàn kết đa dân tộc – nơi "không có xóm ấp nào chỉ có một dân tộc", biến sự tiếp biến văn hóa thành nguồn lực phát triển bền vững.</p>`}
         ];
 
-        // --- DỮ LIỆU 5 GIAI ĐOẠN LỊCH SỬ (ĐÃ THÊM ẢNH MỤC 1.2 GIAI ĐOẠN 3) ---
+        // --- DỮ LIỆU 5 GIAI ĐOẠN LỊCH SỬ ---
         const stageData = {
             1: {
                 title: "GIAI ĐOẠN 1: THỜI TIỀN SỬ – SƠ SỬ VÀ THỜI KỲ PHÙ NAM, CHÂN LẠP (TRƯỚC THẾ KỶ XVII)",
@@ -381,7 +340,6 @@
 
                         <p><strong>1.2. Điều chỉnh đơn vị hành chính cấp dưới:</strong> Năm 1906, tỉnh Sóc Trăng có 3 quận: Phú Lộc, Kế Sách, Bàng Long. Năm 1916, thành lập quận Châu Thành; năm 1926, Bàng Long đổi tên thành Long Phú, Phú Lộc đổi tên thành Thạnh Trị. Năm 1930, tỉnh Sóc Trăng được chia thành 3 quận: Châu Thành, Kế Sách, Long Phú.</p>
                         
-                        <!-- ĐÃ THÊM ẢNH VÀO MỤC 1.2 GIAI ĐOẠN 3 THEO YÊU CẦU -->
                         <div class="article-image-box">
                             <img src="https://i.postimg.cc/0Qzbt7NV/1794237901128-413540449143856450-g7149424673937224136-cf32da243d4c5ae3a2468ccad7184b46.jpg" alt="Nhà cổ Pháp Sóc Trăng">
                             <div class="image-caption">Kiến trúc nhà cổ thời Pháp thuộc tại Sóc Trăng (Ảnh tư liệu).</div>
@@ -473,13 +431,15 @@
                         </div>
 
                         <div class="article-image-box">
-                            <img src="https://i.postimg.cc/BvxWJRR3/1794060012683-5238808673028660812-g7149424673937224136-b825ff11ccd8a6826173267f7c524217.jpg" alt="Hội nghị Họp mặt">
+                            <img src="https://i.postimg.cc/BvxWJRR3/1794060012683_5238808673028660812-g7149424673937224136-b825ff11ccd8a6826173267f7c524217.jpg" alt="Hội nghị Họp mặt">
                             <div class="image-caption">Chủ tịch Quốc hội Trần Thanh Mẫn dự và chủ trì Hội nghị Họp mặt kỷ niệm 50 năm Ngày Giải phóng miền Nam tại TP. Cần Thơ (bao gồm khu vực Sóc Trăng cũ).</div>
                         </div>
                     </div>
                 `
             }
         };
+
+        let currentMode = 'home';
 
         // --- LOGIC JS ---
         function toggleStageDetails(contentId, btnId) {
@@ -768,89 +728,9 @@
             if (elem) elem.classList.add('active');
         }
 
-        // --- XỬ LÝ ĐĂNG NHẬP / ĐĂNG KÝ & LƯU PHIÊN ---
-        function getUsersData() {
-            const users = localStorage.getItem('registered_users');
-            return users ? JSON.parse(users) : [];
-        }
-
-        function switchAuthTab(type) {
-            const loginForm = document.getElementById('loginForm');
-            const registerForm = document.getElementById('registerForm');
-            const loginBtn = document.getElementById('tabLoginBtn');
-            const registerBtn = document.getElementById('tabRegisterBtn');
-            if (type === 'login') {
-                loginForm.style.display = 'block'; registerForm.style.display = 'none';
-                loginBtn.classList.add('active'); registerBtn.classList.remove('active');
-            } else {
-                loginForm.style.display = 'none'; registerForm.style.display = 'block';
-                registerBtn.classList.add('active'); loginBtn.classList.remove('active');
-            }
-        }
-
-        function handleRegister(event) {
-            event.preventDefault();
-            const email = document.getElementById('reg-email').value.trim();
-            const username = document.getElementById('reg-username').value.trim();
-            const password = document.getElementById('reg-password').value.trim();
-            const regErrorMsg = document.getElementById('regErrorMsg');
-            if (username.toLowerCase() === "mastergod") {
-                regErrorMsg.innerText = "Tên đăng nhập này thuộc hệ thống!";
-                regErrorMsg.style.display = 'block'; return;
-            }
-            let users = getUsersData();
-            if (users.some(u => u.username === username)) {
-                regErrorMsg.innerText = "Tên đăng nhập đã tồn tại!";
-                regErrorMsg.style.display = 'block';
-            } else {
-                users.push({ email, username, password });
-                localStorage.setItem('registered_users', JSON.stringify(users));
-                alert("Đăng ký thành công! Hãy Đăng nhập.");
-                switchAuthTab('login');
-            }
-        }
-
-        function handleLogin(event) {
-            event.preventDefault();
-            const user = document.getElementById('username').value.trim();
-            const pass = document.getElementById('password').value.trim();
-            const errorMsg = document.getElementById('errorMsg');
-            
-            if (user === "mastergod" && pass === "244466666") { 
-                sessionStorage.setItem('isLoggedIn', 'true');
-                openWebsite(); 
-                return; 
-            }
-            let users = getUsersData();
-            if (users.find(u => u.username === user && u.password === pass)) { 
-                sessionStorage.setItem('isLoggedIn', 'true');
-                openWebsite(); 
-            }
-            else { errorMsg.style.display = 'block'; }
-        }
-
-        function openWebsite() {
-            document.getElementById('authScreen').style.display = 'none';
-            document.getElementById('mainDashboard').style.display = 'flex';
-            showPage('home');
-        }
-
-        function handleLogout() {
-            sessionStorage.removeItem('isLoggedIn'); // Xóa phiên đăng nhập
-            document.getElementById('mainDashboard').style.display = 'none';
-            document.getElementById('authScreen').style.display = 'flex';
-            document.getElementById('username').value = "";
-            document.getElementById('password').value = "";
-            document.getElementById('errorMsg').style.display = 'none';
-        }
-
-        // Kiểm tra trạng thái đăng nhập ngay khi tải trang (Fix lỗi F5)
+        // --- TỰ ĐỘNG HIỂN THỊ TRANG CHỦ KHI VỪA TẢI TRANG ---
         document.addEventListener("DOMContentLoaded", function() {
-            if (sessionStorage.getItem('isLoggedIn') === 'true') {
-                document.getElementById('authScreen').style.display = 'none';
-                document.getElementById('mainDashboard').style.display = 'flex';
-                showPage('home');
-            }
+            showPage('home');
         });
 
         // --- EASTER EGG ---
@@ -872,7 +752,6 @@
                 tuskTimer = setTimeout(() => { tuskClickCount = 0; }, 2000);
             }
         }
-
 
         function closeTuskModal() { document.getElementById('tuskModal').style.display = 'none'; }
     </script>
